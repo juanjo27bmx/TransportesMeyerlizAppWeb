@@ -1,0 +1,47 @@
+﻿@model TransportesMeyerlizAppWeb.Models.ContratoAlquiler
+
+@{
+    ViewData["Title"] = "Nuevo Contrato";
+}
+
+<h2>Crear Contrato</h2>
+
+<form asp-action="Create">
+    <div class="form-group">
+        <label>Cliente</label>
+        <select asp-for="IdCliente" class="form-control" asp-items="@(new SelectList((IEnumerable<Cliente>)ViewData["Clientes"], "IdCliente", "Nombre"))"></select>
+    </div>
+
+    <div class="form-group">
+        <label>Vehículo</label>
+        <select asp-for="IdVehiculo" class="form-control" asp-items="@(new SelectList((IEnumerable<Vehiculo>)ViewData["Vehiculos"], "IdVehiculo", "Placa"))"></select>
+    </div>
+
+    <div class="form-group">
+        <label>Estado</label>
+        <select asp-for="IdEstadoContrato" class="form-control" asp-items="@(new SelectList((IEnumerable<EstadoContrato>)ViewData["Estados"], "IdEstadoContrato", "Nombre"))"></select>
+    </div>
+
+    <div class="form-group">
+        <label>Fecha Inicio</label>
+        <input asp-for="FechaInicio" type="date" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label>Fecha Fin</label>
+        <input asp-for="FechaFin" type="date" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label>Kilometraje Inicial</label>
+        <input asp-for="KmInicial" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label>Tarifa Diaria</label>
+        <input asp-for="TarifaDiaria" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary mt-3">Guardar</button>
+    <a asp-action="Index" class="btn btn-secondary mt-3">Cancelar</a>
+</form>

@@ -1,0 +1,28 @@
+﻿@model TransportesMeyerlizAppWeb.Models.Mantenimiento
+
+@{
+    ViewData["Title"] = "Eliminar Mantenimiento";
+}
+
+<h2>Eliminar Mantenimiento</h2>
+
+<h4>¿Estás seguro de que deseas eliminar este mantenimiento?</h4>
+
+<div>
+    <dl class="row">
+        <dt class="col-sm-3">Vehículo</dt>
+        <dd class="col-sm-9">@Model.Vehiculo.Placa</dd>
+
+        <dt class="col-sm-3">Tipo</dt>
+        <dd class="col-sm-9">@Model.TipoMantenimiento.Nombre</dd>
+
+        <dt class="col-sm-3">Fecha</dt>
+        <dd class="col-sm-9">@Model.Fecha.ToShortDateString()</dd>
+    </dl>
+</div>
+
+<form asp-action="DeleteConfirmed" method="post">
+    <input type="hidden" asp-for="IdMantenimiento" />
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>

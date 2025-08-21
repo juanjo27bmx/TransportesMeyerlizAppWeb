@@ -1,0 +1,37 @@
+﻿@model TransportesMeyerlizAppWeb.Models.Pago
+
+@{
+    ViewData["Title"] = "Eliminar Pago";
+}
+
+<h1>Eliminar Pago</h1>
+
+<h3>¿Estás seguro de eliminar este pago?</h3>
+
+<div>
+    <dl class="row">
+        <dt class="col-sm-3">Cliente</dt>
+        <dd class="col-sm-9">
+            @(string.IsNullOrEmpty(Model.ContratoAlquiler.Cliente.RazonSocial)
+                        ? Model.ContratoAlquiler.Cliente.Nombre + " " + Model.ContratoAlquiler.Cliente.Apellido
+                        : Model.ContratoAlquiler.Cliente.RazonSocial)
+        </dd>
+
+        <dt class="col-sm-3">DNI / RUC</dt>
+        <dd class="col-sm-9">
+            @Model.ContratoAlquiler.Cliente.TipoDocumento.Descripcion: @Model.ContratoAlquiler.Cliente.NumeroDocumento
+        </dd>
+
+        <dt class="col-sm-3">Fecha de Pago</dt>
+        <dd class="col-sm-9">@Model.FechaPago.ToString("dd/MM/yyyy")</dd>
+
+        <dt class="col-sm-3">Monto</dt>
+        <dd class="col-sm-9">S/. @Model.Monto</dd>
+    </dl>
+</div>
+
+<form asp-action="DeleteConfirmed">
+    <input type="hidden" asp-for="IdPago" />
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>

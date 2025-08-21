@@ -1,0 +1,26 @@
+﻿@model TransportesMeyerlizAppWeb.Models.TipoDocumento
+
+@{
+    ViewData["Title"] = "Editar Tipo Documento";
+}
+
+<h2 class="mt-3">Editar Tipo Documento</h2>
+
+<form asp-action="Edit" class="mt-3">
+    <input type="hidden" asp-for="IdTipoDocumento" />
+
+    <div class="mb-3">
+        <label asp-for="Codigo" class="form-label"></label>
+        <input asp-for="Codigo" class="form-control" />
+        <span asp-validation-for="Codigo" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Descripcion" class="form-label"></label>
+        <input asp-for="Descripcion" class="form-control" />
+        <span asp-validation-for="Descripcion" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success">💾 Guardar cambios</button>
+    <a asp-action="Index" class="btn btn-secondary">⬅ Volver</a>
+</form>

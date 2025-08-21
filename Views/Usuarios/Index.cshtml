@@ -1,0 +1,43 @@
+﻿@model IEnumerable<TransportesMeyerlizAppWeb.Models.UsuarioSistema>
+
+@{
+    ViewData["Title"] = "Usuarios del Sistema";
+}
+
+<h2>Usuarios del Sistema</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Nuevo Usuario</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Usuario</th>
+            <th>Rol</th>
+            <th>Estado</th>
+            <th>Intentos Fallidos</th>
+            <th>Último Intento</th>
+            <th>Fecha Registro</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Usuario</td>
+                <td>@item.Rol.Nombre</td>
+                <td>@(item.Estado ? "Activo" : "Inactivo")</td>
+                <td>@item.IntentosFallidos</td>
+                <td>@item.FechaUltimoIntento?.ToString("dd/MM/yyyy HH:mm")</td>
+                <td>@item.FechaRegistro.ToString("dd/MM/yyyy")</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.IdUsuario" class="btn btn-warning btn-sm">Editar</a>
+                    <a asp-action="Details" asp-route-id="@item.IdUsuario" class="btn btn-info btn-sm">Detalles</a>
+                    <a asp-action="Delete" asp-route-id="@item.IdUsuario" class="btn btn-danger btn-sm">Eliminar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

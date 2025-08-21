@@ -1,0 +1,79 @@
+﻿@{
+    ViewData["Title"] = "Bienvenidos - Transportes Meyerliz E.I.R.L";
+}
+
+<div class="dashboard-container container mt-5">
+    <!-- Hero Section -->
+    <div class="hero-section text-center py-5 rounded shadow">
+        <h1 class="display-4 fw-bold animate-fade-in">Transportes Meyerliz E.I.R.L</h1>
+        <p class="lead animate-fade-in">
+            Alquiler de maquinaria liviana y soluciones de transporte confiables para la industria.
+        </p>
+        <a href="#historia" class="btn btn-hero btn-lg mt-3 animate-fade-in">Conoce nuestra historia</a>
+    </div>
+
+    <!-- Historia Section -->
+    <div id="historia" class="row mt-5 align-items-center">
+        <div class="col-md-6 animate-slide-left">
+            <img src="~/Recursos/Flot_Meyerliz.png"
+                 class="img-fluid rounded shadow"
+                 alt="Flota de Maquinaria Liviana">
+        </div>
+        <div class="col-md-6 animate-slide-right">
+            <h2 class="section-title mb-3">Nuestra historia</h2>
+            <p class="section-text">
+                Transportes Meyerliz E.I.R.L, con RUC 20491676524, es una empresa especializada en el alquiler de maquinaria liviana,
+                ofreciendo soluciones de transporte a diversas industrias como construcción y minería.
+            </p>
+            <p class="section-text">
+                Con sede en Cajamarca, Perú (Mz. "E", lote 8, barrio "El Mirador"), la empresa fue fundada en 2006 bajo el nombre
+                <span class="fw-bold">Transportes Hernández</span> y en 2010 adoptó la denominación
+                <span class="fw-bold">Transportes Meyerliz E.I.R.L</span>, consolidándose como persona jurídica bajo la dirección de su gerente general, Amado Hernández Chuquilín.
+            </p>
+        </div>
+    </div>
+
+    <!-- Dashboard Cards Section -->
+    <div class="row g-4 mt-5 text-center">
+        <div class="col-md-3 animate-up">
+            <div class="card dashboard-card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <i class="bi bi-file-earmark-text display-4 mb-3 icon-color"></i>
+                    <h5 class="card-title">Contratos</h5>
+                    <p class="card-text">Gestión de contratos de clientes y empresas.</p>
+                    <a asp-controller="Contratos" asp-action="Index" class="btn btn-outline-primary">Ir a Contratos</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 animate-up">
+            <div class="card dashboard-card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <i class="bi bi-truck display-4 mb-3 icon-color"></i>
+                    <h5 class="card-title">Vehículos</h5>
+                    <p class="card-text">Control interno de vehículos y maquinaria.</p>
+                    <a asp-controller="Vehiculos" asp-action="Index" class="btn btn-outline-primary">Ir a Vehículos</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 animate-up">
+            <div class="card dashboard-card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <i class="bi bi-people display-4 mb-3 icon-color"></i>
+                    <h5 class="card-title">Clientes</h5>
+                    <p class="card-text">Gestión de clientes individuales y empresas.</p>
+                    <a asp-controller="Clientes" asp-action="Index" class="btn btn-outline-primary">Ir a Clientes</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 animate-up">
+            <div class="card dashboard-card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <i class="bi bi-tools display-4 mb-3 icon-color"></i>
+                    <h5 class="card-title">Mantenimientos</h5>
+                    <p class="card-text">Seguimiento de mantenimientos y reparaciones.</p>
+                    <a asp-controller="Mantenimientos" asp-action="Index" class="btn btn-outline-primary">Ir a Mantenimientos</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

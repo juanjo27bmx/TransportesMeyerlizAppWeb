@@ -1,0 +1,58 @@
+﻿@model TransportesMeyerlizAppWeb.Models.Vehiculo
+
+@{
+    ViewData["Title"] = "Eliminar Vehículo";
+}
+
+<h2 class="mb-4 text-danger"><i class="bi bi-exclamation-triangle-fill"></i> Eliminar Vehículo</h2>
+
+<div class="card shadow-sm border-danger">
+    <div class="card-header bg-danger text-white">
+        <i class="bi bi-truck"></i> Datos del Vehículo
+    </div>
+    <div class="card-body">
+        <p class="text-warning"><i class="bi bi-info-circle-fill"></i> Esta acción es irreversible. Confirme antes de continuar.</p>
+
+        <dl class="row">
+            <dt class="col-sm-3">Placa</dt>
+            <dd class="col-sm-9"><strong>@Model.Placa</strong></dd>
+
+            <dt class="col-sm-3">Marca</dt>
+            <dd class="col-sm-9">@Model.Modelo?.Marca?.Nombre</dd>
+
+            <dt class="col-sm-3">Modelo</dt>
+            <dd class="col-sm-9">@Model.Modelo?.Nombre</dd>
+
+            <dt class="col-sm-3">Año</dt>
+            <dd class="col-sm-9">@Model.Anio</dd>
+
+            <dt class="col-sm-3">Color</dt>
+            <dd class="col-sm-9">@Model.Color</dd>
+
+            <dt class="col-sm-3">Tipo</dt>
+            <dd class="col-sm-9">@Model.Tipo</dd>
+
+            <dt class="col-sm-3">Km Actual</dt>
+            <dd class="col-sm-9">@Model.KmActual</dd>
+
+            <dt class="col-sm-3">Estado</dt>
+            <dd class="col-sm-9">@Model.EstadoVehiculo?.Nombre</dd>
+
+            <dt class="col-sm-3">Fecha de Registro</dt>
+            <dd class="col-sm-9">@Model.FechaRegistro.ToString("yyyy-MM-dd")</dd>
+        </dl>
+
+        <div class="mt-4">
+            <form asp-action="Delete" method="post" class="d-inline">
+                <input type="hidden" name="id" value="@Model.IdVehiculo" />
+                <button type="submit" class="btn btn-danger">
+                    <i class="bi bi-trash-fill"></i> Eliminar
+                </button>
+            </form>
+            <a asp-action="Index" class="btn btn-secondary">
+                <i class="bi bi-arrow-left-circle"></i> Cancelar
+            </a>
+        </div>
+    </div>
+</div>
+

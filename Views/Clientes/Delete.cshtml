@@ -1,0 +1,62 @@
+﻿@model TransportesMeyerlizAppWeb.Models.Cliente
+
+@{
+    ViewData["Title"] = "Eliminar Cliente";
+}
+
+<div class="card shadow-lg border-danger mt-4">
+    <div class="card-header bg-danger text-white">
+        <h4 class="mb-0">⚠️ Confirmar eliminación</h4>
+    </div>
+
+    <div class="card-body">
+        <p class="text-danger fw-bold">
+            ¿Estás seguro de que deseas eliminar este cliente? Esta acción no se puede deshacer.
+        </p>
+
+        <dl class="row mt-3">
+            <dt class="col-sm-4">ID Cliente</dt>
+            <dd class="col-sm-8">@Model.IdCliente</dd>
+
+            <dt class="col-sm-4">Tipo Documento</dt>
+            <dd class="col-sm-8">@Model.TipoDocumento?.Descripcion (@Model.TipoDocumento?.Codigo)</dd>
+
+            <dt class="col-sm-4">Número Documento</dt>
+            <dd class="col-sm-8">@Model.NumeroDocumento</dd>
+
+            <dt class="col-sm-4">Nombre / Razón Social</dt>
+            <dd class="col-sm-8">
+                @if (!string.IsNullOrEmpty(Model.RazonSocial))
+                {
+                    @Model.RazonSocial
+                }
+                else
+                {
+                    @($"{Model.Nombre} {Model.Apellido}")
+                }
+            </dd>
+
+            <dt class="col-sm-4">Teléfono</dt>
+            <dd class="col-sm-8">@Model.Telefono</dd>
+
+            <dt class="col-sm-4">Correo</dt>
+            <dd class="col-sm-8">@Model.Correo</dd>
+
+            <dt class="col-sm-4">Dirección</dt>
+            <dd class="col-sm-8">@Model.Direccion</dd>
+        </dl>
+
+        <form asp-action="Delete" method="post">
+            <input type="hidden" asp-for="IdCliente" />
+
+            <div class="d-flex justify-content-between mt-4">
+                <button type="submit" class="btn btn-danger">
+                    🗑️ Eliminar
+                </button>
+                <a asp-action="Index" class="btn btn-secondary">
+                    ↩️ Cancelar
+                </a>
+            </div>
+        </form>
+    </div>
+</div>

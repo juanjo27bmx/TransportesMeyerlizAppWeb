@@ -1,0 +1,51 @@
+﻿@model IEnumerable<TransportesMeyerlizAppWeb.Models.ContratoAlquiler>
+
+@{
+    ViewData["Title"] = "Contratos";
+}
+
+<h2>Listado de Contratos</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Nuevo Contrato</a>
+</p>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Cliente</th>
+            <th>Documento</th>
+            <th>Vehículo</th>
+            <th>Placa</th>
+            <th>Fecha Inicio</th>
+            <th>Fecha Fin</th>
+            <th>Estado</th>
+            <th>Monto Total</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.IdContrato</td>
+                <td>@item.Cliente.Nombre</td>
+                <td>@item.Cliente.TipoDocumento.Codigo - @item.Cliente.NumeroDocumento</td>
+                <td>@item.Vehiculo.Modelo.Nombre</td>
+                <td>@item.Vehiculo.Placa</td>
+                <td>@item.FechaInicio.ToShortDateString()</td>
+                <td>@item.FechaFin.ToShortDateString()</td>
+                <td>@item.EstadoContrato.Nombre</td>
+                <td>@(item.MontoTotal.HasValue? item.MontoTotal.Value.ToString("C") : "-")</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.IdContrato" class="btn btn-info btn-sm">Detalles</a>
+                    <a asp-action="Edit" asp-route-id="@item.IdContrato" class="btn btn-warning btn-sm">Editar</a>
+                    <a asp-action="Delete" asp-route-id="@item.IdContrato" class="btn btn-danger btn-sm">Eliminar</a>
+                    <a asp-action="Finalizar" asp-route-id="@item.IdContrato" class="btn btn-success btn-sm">Finalizar</a>
+                    <a asp-action="Renovar" asp-route-id="@item.IdContrato" class="btn btn-secondary btn-sm">Renovar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

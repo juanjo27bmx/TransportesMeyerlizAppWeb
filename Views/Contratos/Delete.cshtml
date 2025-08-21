@@ -1,0 +1,26 @@
+﻿@model TransportesMeyerlizAppWeb.Models.ContratoAlquiler
+
+@{
+    ViewData["Title"] = "Eliminar Contrato";
+}
+
+<h2>Eliminar Contrato</h2>
+
+<h4>¿Está seguro de eliminar este contrato?</h4>
+<hr />
+<dl class="row">
+    <dt class="col-sm-3">Cliente</dt>
+    <dd class="col-sm-9">@Model.Cliente.Nombre</dd>
+
+    <dt class="col-sm-3">Vehículo</dt>
+    <dd class="col-sm-9">@Model.Vehiculo.Placa</dd>
+
+    <dt class="col-sm-3">Estado</dt>
+    <dd class="col-sm-9">@Model.EstadoContrato.Nombre</dd>
+</dl>
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="IdContrato" />
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>

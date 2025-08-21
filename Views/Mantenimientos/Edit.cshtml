@@ -1,0 +1,46 @@
+﻿@model TransportesMeyerlizAppWeb.Models.Mantenimiento
+
+@{
+    ViewData["Title"] = "Editar Mantenimiento";
+    var vehiculos = ViewData["Vehiculos"] as List<TransportesMeyerlizAppWeb.Models.Vehiculo>;
+    var tipos = ViewData["TiposMantenimiento"] as List<TransportesMeyerlizAppWeb.Models.TipoMantenimiento>;
+}
+
+<h2>Editar Mantenimiento</h2>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="IdMantenimiento" />
+
+    <div class="form-group">
+        <label for="IdVehiculo">Vehículo</label>
+        <select asp-for="IdVehiculo" class="form-control" asp-items="@(new SelectList(vehiculos, "IdVehiculo", "Placa", Model.IdVehiculo))"></select>
+    </div>
+
+    <div class="form-group">
+        <label for="IdTipoMantenimiento">Tipo de Mantenimiento</label>
+        <select asp-for="IdTipoMantenimiento" class="form-control" asp-items="@(new SelectList(tipos, "IdTipoMantenimiento", "Nombre", Model.IdTipoMantenimiento))"></select>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Fecha"></label>
+        <input asp-for="Fecha" class="form-control" type="date" />
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Kilometraje"></label>
+        <input asp-for="Kilometraje" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Costo"></label>
+        <input asp-for="Costo" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Observaciones"></label>
+        <textarea asp-for="Observaciones" class="form-control"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-success">Guardar cambios</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>

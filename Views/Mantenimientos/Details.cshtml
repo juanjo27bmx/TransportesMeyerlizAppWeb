@@ -1,0 +1,37 @@
+﻿@model TransportesMeyerlizAppWeb.Models.Mantenimiento
+
+@{
+    ViewData["Title"] = "Detalles del Mantenimiento";
+}
+
+<h2>Detalles del Mantenimiento</h2>
+
+<div>
+    <dl class="row">
+        <dt class="col-sm-3">ID</dt>
+        <dd class="col-sm-9">@Model.IdMantenimiento</dd>
+
+        <dt class="col-sm-3">Vehículo</dt>
+        <dd class="col-sm-9">@Model.Vehiculo.Placa</dd>
+
+        <dt class="col-sm-3">Tipo</dt>
+        <dd class="col-sm-9">@Model.TipoMantenimiento.Nombre</dd>
+
+        <dt class="col-sm-3">Fecha</dt>
+        <dd class="col-sm-9">@Model.Fecha.ToShortDateString()</dd>
+
+        <dt class="col-sm-3">Kilometraje</dt>
+        <dd class="col-sm-9">@Model.Kilometraje</dd>
+
+        <dt class="col-sm-3">Costo</dt>
+        <dd class="col-sm-9">S/. @Model.Costo</dd>
+
+        <dt class="col-sm-3">Observaciones</dt>
+        <dd class="col-sm-9">@Model.Observaciones</dd>
+    </dl>
+</div>
+
+<p>
+    <a asp-action="Edit" asp-route-id="@Model.IdMantenimiento" class="btn btn-warning">Editar</a> |
+    <a asp-action="Index" class="btn btn-secondary">Volver</a>
+</p>

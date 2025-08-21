@@ -1,0 +1,27 @@
+﻿@model TransportesMeyerlizAppWeb.Models.Modelo
+
+@{
+    ViewData["Title"] = "Crear Modelo";
+}
+
+<h2 class="mt-3">Nuevo Modelo</h2>
+
+<form asp-action="Create" class="mt-3">
+    <div class="mb-3">
+        <label asp-for="Nombre" class="form-label"></label>
+        <input asp-for="Nombre" class="form-control" />
+        <span asp-validation-for="Nombre" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Marca</label>
+        <select asp-for="IdMarca" class="form-control"
+                asp-items="@(new SelectList(ViewData["Marcas"] as List<TransportesMeyerlizAppWeb.Models.Marca>, "IdMarca", "Nombre"))">
+            <option value="">-- Selecciona Marca --</option>
+        </select>
+        <span asp-validation-for="IdMarca" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success">💾 Guardar</button>
+    <a asp-action="Index" class="btn btn-secondary">⬅ Cancelar</a>
+</form>

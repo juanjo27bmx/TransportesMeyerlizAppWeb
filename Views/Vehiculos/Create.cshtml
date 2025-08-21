@@ -1,0 +1,105 @@
+﻿@model TransportesMeyerlizAppWeb.Models.Vehiculo
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+@{
+    ViewData["Title"] = "Registrar Vehículo";
+    var hoy = DateTime.Now.ToString("yyyy-MM-dd");
+}
+
+<h2>Registrar Vehículo</h2>
+
+<form asp-action="Create" method="post">
+    <div class="row mb-3">
+        <!-- Placa -->
+        <div class="col-md-4">
+            <label asp-for="Placa" class="form-label"></label>
+            <input asp-for="Placa" class="form-control" placeholder="ABC-123" />
+            <span asp-validation-for="Placa" class="text-danger"></span>
+        </div>
+
+        <!-- Marca -->
+        <div class="col-md-4">
+            <label asp-for="IdMarca" class="form-label">Marca</label>
+            <select asp-for="IdMarca" class="form-control" asp-items="@(ViewData["Marcas"] as SelectList)">
+                <option value="">--Seleccione Marca--</option>
+            </select>
+            <span asp-validation-for="IdMarca" class="text-danger"></span>
+        </div>
+
+        <!-- Modelo -->
+        <div class="col-md-4">
+            <label asp-for="IdModelo" class="form-label">Modelo</label>
+            <select asp-for="IdModelo" class="form-control" asp-items="@(ViewData["Modelos"] as SelectList)">
+                <option value="">--Seleccione Modelo--</option>
+            </select>
+            <span asp-validation-for="IdModelo" class="text-danger"></span>
+        </div>
+    </div>
+
+    <!-- Otros campos -->
+    <div class="row mb-3">
+        <div class="col-md-2">
+            <label asp-for="Anio" class="form-label">Año</label>
+            <input asp-for="Anio" class="form-control" placeholder="2025" />
+            <span asp-validation-for="Anio" class="text-danger"></span>
+        </div>
+        <div class="col-md-2">
+            <label asp-for="Color" class="form-label"></label>
+            <input asp-for="Color" class="form-control" placeholder="Rojo" />
+            <span asp-validation-for="Color" class="text-danger"></span>
+        </div>
+        <div class="col-md-2">
+            <label asp-for="Tipo" class="form-label"></label>
+            <input asp-for="Tipo" class="form-control" placeholder="Camioneta" />
+            <span asp-validation-for="Tipo" class="text-danger"></span>
+        </div>
+        <div class="col-md-2">
+            <label asp-for="KmActual" class="form-label"></label>
+            <input asp-for="KmActual" class="form-control" placeholder="0" />
+            <span asp-validation-for="KmActual" class="text-danger"></span>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="IdEstadoVehiculo" class="form-label"></label>
+            <select asp-for="IdEstadoVehiculo" class="form-control" asp-items="@(ViewData["EstadosVehiculo"] as SelectList)">
+                <option value="">--Seleccione--</option>
+            </select>
+            <span asp-validation-for="IdEstadoVehiculo" class="text-danger"></span>
+        </div>
+    </div>
+
+    <!-- Fecha registro -->
+    <div class="row mb-3">
+        <div class="col-md-4">
+            <label asp-for="FechaRegistro" class="form-label">Fecha de Registro</label>
+            <input asp-for="FechaRegistro" class="form-control" type="date" value="@hoy" readonly />
+        </div>
+    </div>
+
+    <button type="submit" class="btn btn-success">Guardar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        $(document).ready(function () {
+            $("#IdMarca").change(function () {
+                var marcaId = $(this).val();
+                $("#IdModelo").empty().append('<option value="">Cargando...</option>');
+
+                if (marcaId) {
+                    $.getJSON('@Url.Action("GetModelosPorMarca")', { marcaId: marcaId }, function (data) {
+                        var options = '<option value="">--Seleccione Modelo--</option>';
+                        $.each(data, function (i, modelo) {
+                            options += '<option value="' + modelo.idModelo + '">' + modelo.nombre + '</option>';
+                        });
+                        $("#IdModelo").html(options);
+                    });
+                } else {
+                    $("#IdModelo").html('<option value="">--Seleccione Modelo--</option>');
+                }
+            });
+        });
+    </script>
+}

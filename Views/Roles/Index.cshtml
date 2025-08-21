@@ -1,0 +1,37 @@
+﻿@model IEnumerable<TransportesMeyerlizAppWeb.Models.RolSistema>
+
+@{
+    ViewData["Title"] = "Roles";
+}
+
+<h2>Roles del Sistema</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">➕ Nuevo Rol</a>
+</p>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Nombre</th>
+            <th>Descripción</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var rol in Model)
+        {
+            <tr>
+                <td>@rol.IdRol</td>
+                <td>@rol.Nombre</td>
+                <td>@rol.Descripcion</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@rol.IdRol" class="btn btn-info btn-sm">Detalles</a>
+                    <a asp-action="Edit" asp-route-id="@rol.IdRol" class="btn btn-warning btn-sm">Editar</a>
+                    <a asp-action="Delete" asp-route-id="@rol.IdRol" class="btn btn-danger btn-sm">Eliminar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

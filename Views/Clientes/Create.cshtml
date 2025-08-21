@@ -1,0 +1,137 @@
+﻿@model TransportesMeyerlizAppWeb.Models.Cliente
+@using TransportesMeyerlizAppWeb.Models
+
+@{
+    ViewData["Title"] = "Nuevo Cliente";
+    var tiposDocumento = ViewBag.TiposDocumento as List<TipoDocumento>;
+}
+
+<h2 class="mb-4"><i class="bi bi-person-plus"></i> Registrar Cliente</h2>
+
+<form asp-action="Create" method="post" class="card p-4 shadow-sm">
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+    <!-- Tipo Documento -->
+    <div class="form-group mb-3">
+        <label asp-for="IdTipoDocumento" class="form-label">
+            <i class="bi bi-card-list me-1"></i> Tipo Documento
+        </label>
+        <select asp-for="IdTipoDocumento" class="form-control" id="tipoDocumento">
+            <option value="">-- Seleccione --</option>
+            @if (tiposDocumento != null)
+            {
+                foreach (var td in tiposDocumento)
+                {
+                    <option value="@td.IdTipoDocumento" data-codigo="@td.Codigo">@td.Descripcion</option>
+                }
+            }
+        </select>
+        <span asp-validation-for="IdTipoDocumento" class="text-danger"></span>
+    </div>
+
+    <!-- Número Documento -->
+    <div class="form-group mb-3">
+        <label asp-for="NumeroDocumento" class="form-label">
+            <i class="bi bi-credit-card-2-front me-1"></i> Número Documento
+        </label>
+        <input asp-for="NumeroDocumento" class="form-control" />
+        <span asp-validation-for="NumeroDocumento" class="text-danger"></span>
+    </div>
+
+    <!-- Campos para DNI -->
+    <div id="dniFields" style="display:none;">
+        <div class="form-group mb-3">
+            <label asp-for="Nombre" class="form-label">
+                <i class="bi bi-person me-1"></i> Nombre
+            </label>
+            <input asp-for="Nombre" class="form-control" />
+            <span asp-validation-for="Nombre" class="text-danger"></span>
+        </div>
+        <div class="form-group mb-3">
+            <label asp-for="Apellido" class="form-label">
+                <i class="bi bi-person-badge me-1"></i> Apellido
+            </label>
+            <input asp-for="Apellido" class="form-control" />
+            <span asp-validation-for="Apellido" class="text-danger"></span>
+        </div>
+    </div>
+
+    <!-- Campo para RUC -->
+    <div id="rucField" class="form-group mb-3" style="display:none;">
+        <label asp-for="RazonSocial" class="form-label">
+            <i class="bi bi-building me-1"></i> Razón Social
+        </label>
+        <input asp-for="RazonSocial" class="form-control" />
+        <span asp-validation-for="RazonSocial" class="text-danger"></span>
+    </div>
+
+    <!-- Teléfono -->
+    <div class="form-group mb-3">
+        <label asp-for="Telefono" class="form-label">
+            <i class="bi bi-telephone me-1"></i> Teléfono
+        </label>
+        <input asp-for="Telefono" class="form-control" />
+        <span asp-validation-for="Telefono" class="text-danger"></span>
+    </div>
+
+    <!-- Correo -->
+    <div class="form-group mb-3">
+        <label asp-for="Correo" class="form-label">
+            <i class="bi bi-envelope me-1"></i> Correo
+        </label>
+        <input asp-for="Correo" class="form-control" />
+        <span asp-validation-for="Correo" class="text-danger"></span>
+    </div>
+
+    <!-- Dirección -->
+    <div class="form-group mb-3">
+        <label asp-for="Direccion" class="form-label">
+            <i class="bi bi-geo-alt me-1"></i> Dirección
+        </label>
+        <input asp-for="Direccion" class="form-control" />
+        <span asp-validation-for="Direccion" class="text-danger"></span>
+    </div>
+
+    <!-- Botones -->
+    <div class="d-flex justify-content-between mt-4">
+        <button type="submit" class="btn btn-success">
+            <i class="bi bi-save"></i> Guardar
+        </button>
+        <a asp-action="Index" class="btn btn-secondary">
+            <i class="bi bi-x-circle"></i> Cancelar
+        </a>
+    </div>
+</form>
+
+@section Scripts {
+    <!-- Activa validación en cliente -->
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        function toggleFields() {
+            var codigo = $("#tipoDocumento option:selected").data("codigo");
+
+            if (codigo === "DNI") {
+                $("#dniFields").show();
+                $("#rucField").hide();
+                $("#RazonSocial").val("");
+            } else if (codigo === "RUC") {
+                $("#dniFields").hide();
+                $("#Nombre").val("");
+                $("#Apellido").val("");
+                $("#rucField").show();
+            } else {
+                $("#dniFields").hide();
+                $("#rucField").hide();
+                $("#Nombre").val("");
+                $("#Apellido").val("");
+                $("#RazonSocial").val("");
+            }
+        }
+
+        $(document).ready(function () {
+            toggleFields();
+            $("#tipoDocumento").change(toggleFields);
+        });
+    </script>
+}

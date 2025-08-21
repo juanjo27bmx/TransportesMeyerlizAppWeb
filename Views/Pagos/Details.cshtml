@@ -1,0 +1,40 @@
+﻿@model TransportesMeyerlizAppWeb.Models.Pago
+
+@{
+    ViewData["Title"] = "Detalles del Pago";
+}
+
+<h1>Detalles del Pago</h1>
+
+<div>
+    <dl class="row">
+        <dt class="col-sm-3">Cliente</dt>
+        <dd class="col-sm-9">
+            @(string.IsNullOrEmpty(Model.ContratoAlquiler.Cliente.RazonSocial)
+                        ? Model.ContratoAlquiler.Cliente.Nombre + " " + Model.ContratoAlquiler.Cliente.Apellido
+                        : Model.ContratoAlquiler.Cliente.RazonSocial)
+        </dd>
+
+        <dt class="col-sm-3">DNI / RUC</dt>
+        <dd class="col-sm-9">
+            @Model.ContratoAlquiler.Cliente.TipoDocumento.Descripcion: @Model.ContratoAlquiler.Cliente.NumeroDocumento
+        </dd>
+
+        <dt class="col-sm-3">Fecha de Pago</dt>
+        <dd class="col-sm-9">@Model.FechaPago.ToString("dd/MM/yyyy")</dd>
+
+        <dt class="col-sm-3">Monto</dt>
+        <dd class="col-sm-9">S/. @Model.Monto</dd>
+
+        <dt class="col-sm-3">Método de Pago</dt>
+        <dd class="col-sm-9">@Model.MetodoPago.Nombre</dd>
+
+        <dt class="col-sm-3">Detalle</dt>
+        <dd class="col-sm-9">@Model.Detalle</dd>
+    </dl>
+</div>
+
+<div>
+    <a asp-action="Edit" asp-route-id="@Model.IdPago" class="btn btn-warning">Editar</a> |
+    <a asp-action="Index" class="btn btn-secondary">Volver</a>
+</div>

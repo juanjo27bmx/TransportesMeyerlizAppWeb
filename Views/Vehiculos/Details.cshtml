@@ -1,0 +1,50 @@
+﻿@model TransportesMeyerlizAppWeb.Models.Vehiculo
+
+@{
+    ViewData["Title"] = "Detalles del Vehículo";
+}
+
+<h2 class="mb-4 text-primary"><i class="bi bi-info-circle-fill"></i> Detalles del Vehículo</h2>
+
+<div class="card shadow-sm border-primary">
+    <div class="card-header bg-primary text-white">
+        <i class="bi bi-truck"></i> Información del Vehículo
+    </div>
+    <div class="card-body">
+        <dl class="row mb-4">
+            <dt class="col-sm-3">ID Vehículo</dt>
+            <dd class="col-sm-9">@Model.IdVehiculo</dd>
+
+            <dt class="col-sm-3">Placa</dt>
+            <dd class="col-sm-9"><strong>@Model.Placa</strong></dd>
+
+            <dt class="col-sm-3">Marca</dt>
+            <dd class="col-sm-9">@Model.Modelo?.Marca?.Nombre</dd>
+
+            <dt class="col-sm-3">Modelo</dt>
+            <dd class="col-sm-9">@Model.Modelo?.Nombre</dd>
+
+            <dt class="col-sm-3">Año</dt>
+            <dd class="col-sm-9">@Model.Anio</dd>
+
+            <dt class="col-sm-3">Color</dt>
+            <dd class="col-sm-9">@Model.Color</dd>
+
+            <dt class="col-sm-3">Tipo</dt>
+            <dd class="col-sm-9">@Model.Tipo</dd>
+
+            <dt class="col-sm-3">Kilometraje</dt>
+            <dd class="col-sm-9">@Model.KmActual km</dd>
+
+            <dt class="col-sm-3">Estado</dt>
+            <dd class="col-sm-9">@Model.EstadoVehiculo?.Nombre</dd>
+
+            <dt class="col-sm-3">Fecha Registro</dt>
+            <dd class="col-sm-9">@Model.FechaRegistro.ToString("dd/MM/yyyy")</dd>
+        </dl>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            <i class="bi bi-arrow-left-circle"></i> Regresar
+        </a>
+    </div>
+</div>

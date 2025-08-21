@@ -1,0 +1,82 @@
+﻿@model TransportesMeyerlizAppWeb.Models.Cliente
+@using Microsoft.AspNetCore.Mvc.Rendering
+@using TransportesMeyerlizAppWeb.Models
+
+@{
+    ViewData["Title"] = "Actualizar Cliente";
+    var tiposDocumento = ViewBag.TiposDocumento as List<TipoDocumento>;
+    var tipoDoc = tiposDocumento?.FirstOrDefault(t => t.IdTipoDocumento == Model.IdTipoDocumento);
+}
+
+<h2 class="mb-4">🔄 Actualizar Cliente</h2>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="IdCliente" />
+    <input type="hidden" asp-for="IdTipoDocumento" />
+
+    <!-- Mostrar tipo documento como solo lectura -->
+    <div class="form-group mb-3">
+        <label class="form-label">Tipo Documento</label>
+        <input type="text" class="form-control" value="@tipoDoc?.Descripcion" readonly />
+    </div>
+
+    <!-- Número Documento -->
+    <div class="form-group mb-3">
+        <label asp-for="NumeroDocumento" class="form-label"></label>
+        @if (tipoDoc?.Codigo == "DNI")
+        {
+            <input asp-for="NumeroDocumento" class="form-control" readonly />
+        }
+        else
+        {
+            <input asp-for="NumeroDocumento" class="form-control" />
+        }
+        <span asp-validation-for="NumeroDocumento" class="text-danger"></span>
+    </div>
+
+    <!-- Campos para DNI -->
+    <div id="dniFields" style="@(tipoDoc?.Codigo == "DNI" ? "display:block;" : "display:none;")">
+        <div class="form-group mb-3">
+            <label asp-for="Nombre" class="form-label"></label>
+            <input asp-for="Nombre" class="form-control" />
+            <span asp-validation-for="Nombre" class="text-danger"></span>
+        </div>
+        <div class="form-group mb-3">
+            <label asp-for="Apellido" class="form-label"></label>
+            <input asp-for="Apellido" class="form-control" />
+            <span asp-validation-for="Apellido" class="text-danger"></span>
+        </div>
+    </div>
+
+    <!-- Campo para RUC -->
+    <div id="rucField" class="form-group mb-3" style="@(tipoDoc?.Codigo == "RUC" ? "display:block;" : "display:none;")">
+        <label asp-for="RazonSocial" class="form-label"></label>
+        <input asp-for="RazonSocial" class="form-control" />
+        <span asp-validation-for="RazonSocial" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="Telefono" class="form-label"></label>
+        <input asp-for="Telefono" class="form-control" />
+        <span asp-validation-for="Telefono" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="Correo" class="form-label"></label>
+        <input asp-for="Correo" class="form-control" />
+        <span asp-validation-for="Correo" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="Direccion" class="form-label"></label>
+        <input asp-for="Direccion" class="form-control" />
+        <span asp-validation-for="Direccion" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success">💾 Actualizar</button>
+    <a asp-action="Index" class="btn btn-secondary">↩️ Cancelar</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,63 @@
+﻿@model TransportesMeyerlizAppWeb.Models.LoginViewModel
+@{
+    Layout = "_LayoutLogin";
+}
+
+<div class="login-stage">
+    <div class="login-card">
+        <!-- Header -->
+        <div class="login-header">
+            <div class="login-brand">
+                <!-- Usa tu ruta real del logo -->
+                <img src="~/Recursos/logo.jpeg" alt="Transportes Meyerliz" />
+                <div>
+                    <h4 class="login-title">
+                        Gestión de Vehículos
+                    </h4>
+
+                    <p class="login-sub mb-0">Iniciar sesión</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Body -->
+        <div class="login-body">
+            <form class="login-form" asp-action="Login" method="post">
+                <!-- Usuario -->
+                <div class="mb-3">
+                    <label asp-for="Usuario" class="form-label">
+                        <i class="bi bi-person-circle me-1"></i> Usuario
+                    </label>
+                    <input asp-for="Usuario" class="form-control" placeholder="Ingrese su usuario" />
+                    <span asp-validation-for="Usuario" class="text-danger small"></span>
+                </div>
+
+                <!-- Clave -->
+                <div class="mb-3">
+                    <label asp-for="Clave" class="form-label">
+                        <i class="bi bi-shield-lock-fill me-1"></i> Contraseña
+                    </label>
+                    <input asp-for="Clave" type="password" class="form-control" placeholder="Ingrese su contraseña" />
+                    <span asp-validation-for="Clave" class="text-danger small"></span>
+                </div>
+
+                <!-- Botón -->
+                <button type="submit" class="btn btn-login">
+                    <i class="bi bi-box-arrow-in-right"></i> Entrar
+                </button>
+            </form>
+
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert alert-danger login-error mt-3 text-center">
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i> @ViewBag.Error
+                </div>
+            }
+        </div>
+
+        <!-- Footer -->
+        <div class="login-footer">
+            <small>© 2025 Transportes Meyerliz E.I.R.L. — Todos los derechos reservados</small>
+        </div>
+    </div>
+</div>

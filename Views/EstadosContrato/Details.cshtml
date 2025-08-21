@@ -1,0 +1,19 @@
+﻿@model TransportesMeyerlizAppWeb.Models.EstadoContrato
+
+@{
+    ViewData["Title"] = "Detalles Estado Contrato";
+}
+
+<h2 class="mt-3">Detalles del Estado</h2>
+
+<div class="card mt-3">
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-3">Nombre</dt>
+            <dd class="col-sm-9">@Model.Nombre</dd>
+        </dl>
+    </div>
+</div>
+
+<a asp-action="Index" class="btn btn-secondary mt-3">⬅ Volver</a>
+<a asp-action="Edit" asp-route-id="@Model.IdEstadoContrato" class="btn btn-warning mt-3">✏ Editar</a>

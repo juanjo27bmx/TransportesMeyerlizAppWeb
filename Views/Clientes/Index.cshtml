@@ -1,0 +1,97 @@
+﻿@model IEnumerable<TransportesMeyerlizAppWeb.Models.Cliente>
+
+@{
+    ViewData["Title"] = "Clientes";
+}
+
+<h2 class="mb-3">Lista de Clientes</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-success">
+        <i class="bi bi-person-plus"></i> Registrar Cliente
+    </a>
+</p>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="bi bi-check-circle-fill me-2"></i>@TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+    </div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i>@TempData["ErrorMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+    </div>
+}
+
+@if (Model == null || !Model.Any())
+{
+    <div class="alert alert-secondary text-center shadow-sm mt-4">
+        <i class="bi bi-person-dash fs-4 d-block mb-2"></i>
+        No hay clientes registrados.
+        <a asp-action="Create" class="btn btn-sm btn-success ms-2">
+            <i class="bi bi-person-plus"></i> Agregar ahora
+        </a>
+    </div>
+}
+else
+{
+    <table class="table table-bordered table-hover align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>Tipo</th>
+                <th>N° Documento</th>
+                <th>Cliente</th>
+                <th>Teléfono</th>
+                <th>Correo</th>
+                <th>Dirección</th>
+                <th>Estado</th>
+                <th class="text-center">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                var tipoCodigo = item.TipoDocumento?.Codigo ?? "";
+                var tipoDesc = item.TipoDocumento?.Descripcion ?? tipoCodigo;
+                var esRuc = tipoCodigo == "RUC";
+                var nombreComp = string.Join(" ",
+                new[] { item.Nombre, item.Apellido }.Where(s => !string.IsNullOrWhiteSpace(s)));
+                var clienteMostrar = esRuc
+                ? (string.IsNullOrWhiteSpace(item.RazonSocial) ? "-" : item.RazonSocial)
+                : (string.IsNullOrWhiteSpace(nombreComp) ? "-" : nombreComp);
+
+                <tr>
+                    <td>
+                        <span class="badge @(esRuc ? "bg-primary" : "bg-info")">@tipoDesc</span>
+                    </td>
+                    <td>@item.NumeroDocumento</td>
+                    <td>@clienteMostrar</td>
+                    <td>@item.Telefono</td>
+                    <td class="text-truncate" style="max-width:200px;">@item.Correo</td>
+                    <td class="text-truncate" style="max-width:220px;">@item.Direccion</td>
+                    <td>
+                        <span class="badge @(item.Estado ? "bg-success" : "bg-secondary")">
+                            @(item.Estado ? "Activo" : "Inactivo")
+                        </span>
+                    </td>
+                    <td class="text-center">
+                        <a asp-action="Details" asp-route-id="@item.IdCliente" class="btn btn-info btn-sm">
+                            <i class="bi bi-eye"></i>
+                        </a>
+                        <a asp-action="Edit" asp-route-id="@item.IdCliente" class="btn btn-warning btn-sm">
+                            <i class="bi bi-pencil-square"></i>
+                        </a>
+                        <a asp-action="Delete" asp-route-id="@item.IdCliente" class="btn btn-danger btn-sm">
+                            <i class="bi bi-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

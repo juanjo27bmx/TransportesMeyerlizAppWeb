@@ -1,0 +1,98 @@
+﻿@model TransportesMeyerlizAppWeb.Models.Vehiculo
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+@{
+    ViewData["Title"] = "Editar Vehículo";
+}
+
+<h2 class="mb-4 text-primary"><i class="bi bi-pencil-square"></i> Editar Vehículo</h2>
+
+<div class="card shadow-sm border-primary">
+    <div class="card-header bg-primary text-white">
+        <i class="bi bi-truck"></i> Datos del Vehículo
+    </div>
+    <div class="card-body">
+        <form asp-action="Edit" method="post">
+            <input type="hidden" asp-for="IdVehiculo" />
+
+            <div class="row mb-3">
+                <!-- Placa (solo lectura) -->
+                <div class="col-md-4">
+                    <label asp-for="Placa" class="form-label"></label>
+                    <input asp-for="Placa" class="form-control" readonly />
+                </div>
+
+                <!-- Marca (solo lectura) -->
+                <div class="col-md-4">
+                    <label class="form-label">Marca</label>
+                    <input class="form-control" value="@Model.Modelo?.Marca?.Nombre" readonly />
+                </div>
+
+                <!-- Modelo (solo lectura) -->
+                <div class="col-md-4">
+                    <label class="form-label">Modelo</label>
+                    <input class="form-control" value="@Model.Modelo?.Nombre" readonly />
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <!-- Año editable -->
+                <div class="col-md-2">
+                    <label asp-for="Anio" class="form-label">Año</label>
+                    <input asp-for="Anio" class="form-control" readonly/>
+                    <span asp-validation-for="Anio" class="text-danger"></span>
+                </div>
+
+                <!-- Color editable -->
+                <div class="col-md-2">
+                    <label asp-for="Color" class="form-label"></label>
+                    <input asp-for="Color" class="form-control" />
+                    <span asp-validation-for="Color" class="text-danger"></span>
+                </div>
+
+                <!-- Tipo (solo lectura) -->
+                <div class="col-md-2">
+                    <label asp-for="Tipo" class="form-label"></label>
+                    <input asp-for="Tipo" class="form-control" readonly />
+                </div>
+
+                <!-- Km Actual editable -->
+                <div class="col-md-2">
+                    <label asp-for="KmActual" class="form-label"></label>
+                    <input asp-for="KmActual" class="form-control" />
+                    <span asp-validation-for="KmActual" class="text-danger"></span>
+                </div>
+
+                <!-- Estado editable -->
+                <div class="col-md-4">
+                    <label asp-for="IdEstadoVehiculo" class="form-label">Estado</label>
+                    <select asp-for="IdEstadoVehiculo" class="form-control" asp-items="@(ViewData["EstadosVehiculo"] as SelectList)">
+                        <option value="">--Seleccione Estado--</option>
+                    </select>
+                    <span asp-validation-for="IdEstadoVehiculo" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <!-- Fecha de registro (solo lectura) -->
+                <div class="col-md-4">
+                    <label asp-for="FechaRegistro" class="form-label">Fecha de Registro</label>
+                    <input asp-for="FechaRegistro" class="form-control" type="date" readonly />
+                </div>
+            </div>
+
+            <div class="mt-4">
+                <button type="submit" class="btn btn-success">
+                    <i class="bi bi-check-circle-fill"></i> Actualizar
+                </button>
+                <a asp-action="Index" class="btn btn-secondary">
+                    <i class="bi bi-arrow-left-circle"></i> Cancelar
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

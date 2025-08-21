@@ -1,0 +1,51 @@
+﻿@model IEnumerable<TransportesMeyerlizAppWeb.Models.Pago>
+
+@{
+    ViewData["Title"] = "Pagos";
+}
+
+<h1>Pagos</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Registrar Pago</a>
+</p>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Cliente (Nombre / Razón Social)</th>
+            <th>DNI / RUC</th>
+            <th>Fecha de Pago</th>
+            <th>Monto</th>
+            <th>Método de Pago</th>
+            <th>Detalle</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            var cliente = item.ContratoAlquiler.Cliente;
+
+            <tr>
+                <td>
+                    @(string.IsNullOrEmpty(cliente.RazonSocial)
+                                    ? cliente.Nombre + " " + cliente.Apellido
+                                    : cliente.RazonSocial)
+            </td>
+            <td>
+                @(cliente.TipoDocumento.Descripcion + ": " + cliente.NumeroDocumento)
+            </td>
+            <td>@item.FechaPago.ToString("dd/MM/yyyy")</td>
+            <td>S/. @item.Monto</td>
+            <td>@item.MetodoPago.Nombre</td>
+            <td>@item.Detalle</td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.IdPago" class="btn btn-warning btn-sm">Editar</a> |
+                <a asp-action="Details" asp-route-id="@item.IdPago" class="btn btn-info btn-sm">Detalles</a> |
+                <a asp-action="Delete" asp-route-id="@item.IdPago" class="btn btn-danger btn-sm">Eliminar</a>
+            </td>
+        </tr>
+                }
+    </tbody>
+</table>

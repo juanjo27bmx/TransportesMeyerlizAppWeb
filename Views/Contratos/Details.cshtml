@@ -1,0 +1,36 @@
+﻿@model TransportesMeyerlizAppWeb.Models.ContratoAlquiler
+
+@{
+    ViewData["Title"] = "Detalles Contrato";
+}
+
+<h2>Detalles Contrato</h2>
+
+<div>
+    <h4>Contrato #@Model.IdContrato</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">Cliente</dt>
+        <dd class="col-sm-9">@Model.Cliente.Nombre (@Model.Cliente.TipoDocumento.Codigo - @Model.Cliente.NumeroDocumento)</dd>
+
+        <dt class="col-sm-3">Vehículo</dt>
+        <dd class="col-sm-9">@Model.Vehiculo.Placa - @Model.Vehiculo.Modelo.Nombre</dd>
+
+        <dt class="col-sm-3">Fecha Inicio</dt>
+        <dd class="col-sm-9">@Model.FechaInicio.ToShortDateString()</dd>
+
+        <dt class="col-sm-3">Fecha Fin</dt>
+        <dd class="col-sm-9">@Model.FechaFin.ToShortDateString()</dd>
+
+        <dt class="col-sm-3">Estado</dt>
+        <dd class="col-sm-9">@Model.EstadoContrato.Nombre</dd>
+
+        <dt class="col-sm-3">Monto Total</dt>
+        <dd class="col-sm-9">@Model.MontoTotal?.ToString("C")</dd>
+    </dl>
+</div>
+
+<p>
+    <a asp-action="Edit" asp-route-id="@Model.IdContrato" class="btn btn-warning">Editar</a>
+    <a asp-action="Index" class="btn btn-secondary">Volver</a>
+</p>

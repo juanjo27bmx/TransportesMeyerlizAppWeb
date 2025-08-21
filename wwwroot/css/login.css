@@ -1,0 +1,211 @@
+﻿/* ============================
+   Paleta corporativa (desde el logo)
+   ============================ */
+:root {
+    --brand-blue: #28A6DB; /* celeste del logo */
+    --brand-blue-700: #1579a5; /* variante más oscura para hover/acentos */
+    --brand-orange: #F4832E; /* naranja del logo */
+    --ink-900: #1E2A35; /* títulos/texto principal */
+    --ink-600: #4B5B68; /* texto secundario */
+    --surface: #FFFFFF; /* tarjetas */
+    --bg-deep: #0E1A25; /* fondo profundo */
+}
+
+/* ============================
+   Fondo y escena
+   ============================ */
+html, body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: radial-gradient(1200px 800px at 70% 20%, rgba(40,166,219,.15), transparent 60%), radial-gradient(1000px 600px at 10% 80%, rgba(244,131,46,.10), transparent 55%), linear-gradient(135deg, var(--bg-deep) 0%, #112433 60%, #143247 100%);
+    animation: bg-pan 18s ease-in-out infinite alternate;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* movimiento muy sutil del fondo */
+@keyframes bg-pan {
+    0% {
+        background-position: 0% 0%, 0% 0%, 0% 0%;
+    }
+
+    100% {
+        background-position: 10% 5%, 5% 10%, 100% 100%;
+    }
+}
+
+/* capa para resaltar el login (glow suave) */
+.login-stage {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+    padding: 24px;
+}
+
+    .login-stage::before {
+        content: "";
+        position: absolute;
+        inset: -20px;
+        background: radial-gradient(350px 220px at 50% 10%, rgba(40,166,219,.25), transparent 60%);
+        filter: blur(20px);
+        z-index: 0;
+        pointer-events: none;
+    }
+
+/* ============================
+   Tarjeta de Login
+   ============================ */
+.login-card {
+    position: relative;
+    z-index: 1;
+    background: var(--surface);
+    border-radius: 20px;
+    box-shadow: 0 18px 60px rgba(0,0,0,.30);
+    overflow: hidden;
+    transform: translateY(12px) scale(.985);
+    opacity: 0;
+    animation: card-in 700ms cubic-bezier(.2,.8,.2,1) forwards;
+}
+
+@keyframes card-in {
+    to {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+}
+
+/* header */
+.login-header {
+    background: linear-gradient(90deg, var(--brand-blue) 0%, #51bde7 100%);
+    color: #fff;
+    padding: 22px 26px;
+}
+
+.login-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    font-weight: 700;
+    letter-spacing: .2px;
+}
+
+.login-sub {
+    margin: 2px 0 0 34px;
+    font-size: .9rem;
+    opacity: .95;
+}
+
+/* body */
+.login-body {
+    padding: 26px;
+}
+
+/* inputs */
+.login-form .form-label {
+    color: var(--ink-900);
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.login-form .form-control {
+    border-radius: 14px;
+    border: 1px solid #d9e2ea;
+    padding: 12px 14px;
+    transition: box-shadow .25s ease, border-color .25s ease, transform .08s ease;
+}
+
+    .login-form .form-control::placeholder {
+        color: #9aa7b3;
+    }
+
+    .login-form .form-control:focus {
+        border-color: var(--brand-blue);
+        box-shadow: 0 0 0 4px rgba(40,166,219,.15);
+    }
+
+/* botón primario */
+.btn-login {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    border: none;
+    border-radius: 14px;
+    padding: 12px 14px;
+    font-weight: 700;
+    background: linear-gradient(90deg, var(--brand-orange), #ff9b55);
+    color: #1b1b1b;
+    transition: transform .12s ease, box-shadow .25s ease, filter .25s ease;
+    box-shadow: 0 10px 20px rgba(244,131,46,.25);
+}
+
+    .btn-login:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 16px 30px rgba(244,131,46,.35);
+        filter: brightness(1.02);
+    }
+
+    .btn-login:active {
+        transform: translateY(0);
+    }
+
+/* alerta de error */
+.login-error {
+    border-radius: 12px;
+    font-weight: 600;
+}
+
+/* footer */
+.login-footer {
+    background: #f6f8fa;
+    color: var(--ink-600);
+    text-align: center;
+    padding: 12px 16px;
+    font-size: .9rem;
+}
+
+/* Logo dentro del header (opcional) */
+.login-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+    .login-brand img {
+        height: 90px; /* Ajusta según tu imagen */
+        border-radius: 20px; /* Borde curvado en los cuatro lados */
+        border: 2px solid #003366; /* Color corporativo del borde */
+        padding: 4px; /* Espacio entre la imagen y el borde */
+        background-color: #ffffff; /* Fondo blanco para resaltar el logo */
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); /* Sombra suave para dar profundidad */
+        transition: transform 0.3s ease, box-shadow 0.3s ease; /* Animación al pasar el mouse */
+    }
+
+        .login-brand img:hover {
+            transform: scale(1.05); /* Pequeño zoom al pasar el mouse */
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3); /* Sombra más fuerte en hover */
+        }
+
+/* utilidad para separar iconos */
+.icon {
+    display: inline-flex;
+    vertical-align: middle;
+}
+
+/* Responsivo */
+@media (max-width: 420px) {
+    .login-body {
+        padding: 20px;
+    }
+
+    .login-header {
+        padding: 18px 20px;
+    }
+}

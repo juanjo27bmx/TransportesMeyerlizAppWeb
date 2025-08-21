@@ -1,0 +1,75 @@
+﻿@model IEnumerable<TransportesMeyerlizAppWeb.Models.Vehiculo>
+
+@{
+    ViewData["Title"] = "Vehículos";
+}
+
+<h2 class="mb-3">Lista de Vehículos</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-success">
+        <i class="bi bi-plus-circle"></i> Registrar Vehículo
+    </a>
+</p>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+    </div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        @TempData["ErrorMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+    </div>
+}
+
+<table class="table table-bordered table-hover align-middle">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Placa</th>
+            <th>Marca</th>
+            <th>Modelo</th>
+            <th>Año</th>
+            <th>Color</th>
+            <th>Tipo</th>
+            <th>Kilometraje</th>
+            <th>Estado</th>
+            <th>Fecha Registro</th>
+            <th class="text-center">Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.IdVehiculo</td>
+                <td>@item.Placa</td>
+                <td>@item.Modelo.Marca.Nombre</td>
+                <td>@item.Modelo.Nombre</td>
+                <td>@item.Anio</td>
+                <td>@item.Color</td>
+                <td>@item.Tipo</td>
+                <td>@item.KmActual km</td>
+                <td>@item.EstadoVehiculo.Nombre</td>
+                <td>@item.FechaRegistro.ToString("dd/MM/yyyy")</td>
+                <td class="text-center">
+                    <a asp-action="Details" asp-route-id="@item.IdVehiculo" class="btn btn-info btn-sm">
+                        <i class="bi bi-eye"></i>
+                    </a>
+                    <a asp-action="Edit" asp-route-id="@item.IdVehiculo" class="btn btn-warning btn-sm">
+                        <i class="bi bi-pencil-square"></i>
+                    </a>
+                    <a asp-action="Delete" asp-route-id="@item.IdVehiculo" class="btn btn-danger btn-sm">
+                        <i class="bi bi-trash"></i>
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

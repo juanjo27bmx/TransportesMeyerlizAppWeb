@@ -1,0 +1,35 @@
+﻿@model IEnumerable<TransportesMeyerlizAppWeb.Models.Modelo>
+
+@{
+    ViewData["Title"] = "Modelos";
+}
+
+<h2 class="mt-3">Modelos</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">➕ Nuevo Modelo</a>
+</p>
+
+<table class="table table-bordered table-striped mt-3">
+    <thead class="table-dark">
+        <tr>
+            <th>Nombre</th>
+            <th>Marca</th>
+            <th style="width: 180px;">Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Nombre</td>
+                <td>@item.Marca?.Nombre</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.IdModelo" class="btn btn-info btn-sm">🔎 Detalles</a>
+                    <a asp-action="Edit" asp-route-id="@item.IdModelo" class="btn btn-warning btn-sm">✏ Editar</a>
+                    <a asp-action="Delete" asp-route-id="@item.IdModelo" class="btn btn-danger btn-sm">🗑 Eliminar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,50 @@
+﻿@model TransportesMeyerlizAppWeb.Models.Cliente
+
+@{
+    ViewData["Title"] = "Detalles del Cliente";
+}
+
+<div class="card shadow-lg border-0 rounded-4">
+    <div class="card-header bg-primary text-white d-flex align-items-center">
+        <h3 class="mb-0 me-2">👤 Detalles del Cliente</h3>
+        <i class="bi bi-truck" style="font-size:1.5rem;"></i> <!-- Icono opcional de transporte -->
+    </div>
+    <div class="card-body">
+        <dl class="row g-3">
+            <dt class="col-sm-4 fw-semibold text-secondary">🆔 ID Cliente</dt>
+            <dd class="col-sm-8">@Model.IdCliente</dd>
+
+            <dt class="col-sm-4 fw-semibold text-secondary">📄 Tipo Documento</dt>
+            <dd class="col-sm-8">@Model.TipoDocumento?.Descripcion (@Model.TipoDocumento?.Codigo)</dd>
+
+            <dt class="col-sm-4 fw-semibold text-secondary">🔢 Número Documento</dt>
+            <dd class="col-sm-8">@Model.NumeroDocumento</dd>
+
+            @if (!string.IsNullOrWhiteSpace(Model.Nombre) || !string.IsNullOrWhiteSpace(Model.Apellido))
+            {
+                <dt class="col-sm-4 fw-semibold text-secondary">👥 Nombre Completo</dt>
+                <dd class="col-sm-8">@($"{Model.Nombre} {Model.Apellido}")</dd>
+            }
+
+            @if (!string.IsNullOrWhiteSpace(Model.RazonSocial))
+            {
+                <dt class="col-sm-4 fw-semibold text-secondary">🏢 Razón Social</dt>
+                <dd class="col-sm-8">@Model.RazonSocial</dd>
+            }
+
+            <dt class="col-sm-4 fw-semibold text-secondary">📞 Teléfono</dt>
+            <dd class="col-sm-8">@Model.Telefono</dd>
+
+            <dt class="col-sm-4 fw-semibold text-secondary">📧 Correo</dt>
+            <dd class="col-sm-8">
+                <a href="mailto:@Model.Correo">@Model.Correo</a>
+            </dd>
+
+            <dt class="col-sm-4 fw-semibold text-secondary">📍 Dirección</dt>
+            <dd class="col-sm-8">@Model.Direccion</dd>
+        </dl>
+    </div>
+    <div class="card-footer text-end bg-light">
+        <a asp-action="Index" class="btn btn-primary">↩️ Volver</a>
+    </div>
+</div>

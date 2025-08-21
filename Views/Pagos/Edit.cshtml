@@ -1,0 +1,34 @@
+﻿@model TransportesMeyerlizAppWeb.Models.Pago
+
+@{
+    ViewData["Title"] = "Editar Pago";
+}
+
+<h1>Editar Pago</h1>
+
+<form asp-action="Edit">
+    <input type="hidden" asp-for="IdPago" />
+
+    <div class="form-group">
+        <label asp-for="IdContrato" class="control-label">Contrato</label>
+        <select asp-for="IdContrato" class="form-control" asp-items="ViewBag.IdContrato"></select>
+    </div>
+    <div class="form-group">
+        <label asp-for="FechaPago" class="control-label">Fecha de Pago</label>
+        <input asp-for="FechaPago" class="form-control" type="date" />
+    </div>
+    <div class="form-group">
+        <label asp-for="Monto" class="control-label">Monto</label>
+        <input asp-for="Monto" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label asp-for="IdMetodoPago" class="control-label">Método de Pago</label>
+        <select asp-for="IdMetodoPago" class="form-control" asp-items="ViewBag.IdMetodoPago"></select>
+    </div>
+    <div class="form-group">
+        <label asp-for="Detalle" class="control-label">Detalle</label>
+        <input asp-for="Detalle" class="form-control" />
+    </div>
+    <button type="submit" class="btn btn-primary">Actualizar</button>
+    <a asp-action="Index" class="btn btn-secondary">Volver</a>
+</form>

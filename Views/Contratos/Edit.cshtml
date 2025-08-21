@@ -1,0 +1,111 @@
+﻿@model TransportesMeyerlizAppWeb.Models.ContratoAlquiler
+@using TransportesMeyerlizAppWeb.Models
+
+@{
+    ViewData["Title"] = "Editar Contrato";
+
+    var clientes = ViewData["Clientes"] as List<Cliente> ?? new List<Cliente>();
+    var vehiculos = ViewData["Vehiculos"] as List<Vehiculo> ?? new List<Vehiculo>();
+    var estados = ViewData["Estados"] as List<EstadoContrato> ?? new List<EstadoContrato>();
+
+    // Armar etiquetas más útiles para los combos
+    var clientesItems = clientes
+        .Select(c => new
+        {
+            c.IdCliente,
+            Display = !string.IsNullOrWhiteSpace(c.RazonSocial)
+                        ? c.RazonSocial
+                        : $"{c.Nombre} {c.Apellido}".Trim()
+        })
+        .ToList();
+
+    var vehiculosItems = vehiculos
+        .Select(v => new
+        {
+            v.IdVehiculo,
+            Display = v.Placa
+        })
+        .ToList();
+}
+
+<h2>Editar Contrato</h2>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="IdContrato" />
+
+    <div class="mb-3">
+        <label class="form-label">Cliente</label>
+        <select asp-for="IdCliente" class="form-select"
+                asp-items="@(new SelectList(clientesItems, nameof(Cliente.IdCliente), "Display", Model.IdCliente))">
+        </select>
+        <span asp-validation-for="IdCliente" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Vehículo</label>
+        <select asp-for="IdVehiculo" class="form-select"
+                asp-items="@(new SelectList(vehiculosItems, nameof(Vehiculo.IdVehiculo), "Display", Model.IdVehiculo))">
+        </select>
+        <span asp-validation-for="IdVehiculo" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Estado</label>
+        <select asp-for="IdEstadoContrato" class="form-select"
+                asp-items="@(new SelectList(estados, nameof(EstadoContrato.IdEstadoContrato), "Nombre", Model.IdEstadoContrato))">
+        </select>
+        <span asp-validation-for="IdEstadoContrato" class="text-danger"></span>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-md-6">
+            <label asp-for="FechaInicio" class="form-label"></label>
+            <input asp-for="FechaInicio" type="date" class="form-control" />
+            <span asp-validation-for="FechaInicio" class="text-danger"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="FechaFin" class="form-label"></label>
+            <input asp-for="FechaFin" type="date" class="form-control" />
+            <span asp-validation-for="FechaFin" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="row g-3 mt-0">
+        <div class="col-md-6">
+            <label asp-for="KmInicial" class="form-label"></label>
+            <input asp-for="KmInicial" class="form-control" />
+            <span asp-validation-for="KmInicial" class="text-danger"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="KmFinal" class="form-label"></label>
+            <input asp-for="KmFinal" class="form-control" />
+            <span asp-validation-for="KmFinal" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="row g-3 mt-0">
+        <div class="col-md-6">
+            <label asp-for="TarifaDiaria" class="form-label"></label>
+            <input asp-for="TarifaDiaria" class="form-control" type="number" step="0.01" />
+            <span asp-validation-for="TarifaDiaria" class="text-danger"></span>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Monto Total (calculado)</label>
+            <!-- Mostrarlo solo de lectura para no permitir edición manual -->
+            <input class="form-control" value="@(Model.MontoTotal?.ToString("F2") ?? "")" readonly />
+            <!-- Preservar el valor en el post para no perderlo -->
+            <input type="hidden" asp-for="MontoTotal" />
+        </div>
+    </div>
+
+    <div class="mt-4 d-flex gap-2">
+        <button type="submit" class="btn btn-success">Guardar Cambios</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </div>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
